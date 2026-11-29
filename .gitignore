@@ -5,3 +5,9 @@ apt-cache/apt-cacher-ng/
 old/
 .env
 buildfiles/files/vendor/*.run
+
+# Local tests, plans, and generated artifacts
+/.playwright-cli/
+/output/
+/tests/
+/docs/superpowers/

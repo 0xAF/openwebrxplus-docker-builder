@@ -1,0 +1,10 @@
+diff --git a/cmake/Modules/FindLibUSB.cmake b/cmake/Modules/FindLibUSB.cmake
+--- a/cmake/Modules/FindLibUSB.cmake
++++ b/cmake/Modules/FindLibUSB.cmake
+@@ -18,1 +18,6 @@
++# Use pkg-config's linker flags if CMake misses the multiarch library.
++if(NOT LIBUSB_LIBRARIES AND LIBUSB_PKG_FOUND)
++  set(LIBUSB_LIBRARIES ${LIBUSB_PKG_LDFLAGS})
++endif()
++
+ if(LIBUSB_INCLUDE_DIR AND LIBUSB_LIBRARIES)

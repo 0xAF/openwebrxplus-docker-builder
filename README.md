@@ -30,6 +30,15 @@ See [Support](.github/SUPPORT.md) for help and issue reporting, and
 
 ## Building images
 
+For a clean Bookworm or Trixie build, place `SDRplay_RSP_API-Linux-3.15.2.run`
+in `buildfiles/files/vendor/`. Confirm the checksum from the repository root
+before running the builder. [SDRplay Linux Hardware API download](https://sdrplay.com/download/hardware-api-linux/)
+
+```sh
+printf '%s  %s\n' '92feae82c39d2e33eec13fc5662a3b9b' \
+  'buildfiles/files/vendor/SDRplay_RSP_API-Linux-3.15.2.run' | md5sum -c -
+```
+
 Set `USE_LEGACY_MBELIB=y` when invoking `./run` to build the SoftMBE image with the legacy mbelib and adapter branch. Any other non-empty value except `n` is rejected:
 
 ```sh
