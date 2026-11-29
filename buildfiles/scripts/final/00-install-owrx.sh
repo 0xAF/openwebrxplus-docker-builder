@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 
-# shellcheck disable=SC1091
 # Final stage doesn't need /build_cache — artifacts come via COPY --from=sources.
 # Create a dummy /build_cache so common.sh doesn't error out.
 mkdir -p /build_cache
+# shellcheck disable=SC1091
 source /common.sh
 
 ARTIFACTS="/build_artifacts"
@@ -51,7 +51,20 @@ sleep 3
 ldconfig /etc/ld.so.conf.d
 
 pinfo "This is a RELEASE (v${OWRXVERSION:-}) build."
-DEBIAN_FRONTEND=noninteractive apt install -y --install-recommends openwebrx="${OWRXVERSION:-}"
+dablin_package=dablin
+if [[ $(detect_version_codename) == bookworm ]]; then
+  dablin_package="$ARTIFACTS/dablin.deb"
+fi
+
+DEBIAN_FRONTEND=noninteractive apt install -y --install-recommends \
+  openwebrx="${OWRXVERSION:-}" "$dablin_package"
+# shellcheck disable=SC2016 # dpkg-query expands the format field.
+dablin_version=$(dpkg-query -W -f='${Version}' dablin)
+if ! dpkg --compare-versions "$dablin_version" ge 1.16.0; then
+  perror "dablin 1.16.0 or newer is required, found $dablin_version"
+  exit 1
+fi
+pinfo "Installed dablin $dablin_version"
 
 grep -q 'custom.css' /usr/lib/python3/dist-packages/htdocs/index.html || sed -i 's|</head>|<link rel="stylesheet" type="text/css" href="static/css/custom.css" />\n</head>|' /usr/lib/python3/dist-packages/htdocs/index.html
 ln -s /etc/openwebrx/custom.css /usr/lib/python3/dist-packages/htdocs/css/
