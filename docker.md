@@ -186,10 +186,14 @@ SDR health checks and autoheal for recovery.
 
 The image includes three checks:
 
-- **HTTP:** Always requests `http://localhost:8073/metrics` and checks that OWRX responds.
+- The **web server** check requests `/metrics` at `localhost:8073` over HTTP,
+  then tries HTTPS if HTTP fails. The local HTTPS request accepts self-signed
+  certificates and certificates issued for a different hostname. The web server
+  and SDR source checks share a five-second timeout.
 - **USB count:** Optional minimum device count for each configured vendor/product ID.
-- **SDR source count:** Optional exact count of available sources in OWRX's
-  `/status.json`. Disabled or failed sources are excluded; idle sources can still appear.
+- The optional **SDR source count** check reads `/status.json` over the same
+  protocol and compares the available source count with the configured value.
+  Disabled or failed sources are excluded. Idle sources can still appear.
 
 For two RTL-SDR dongles and one SDRplay receiver, an example is
 `HEALTHCHECK_SDR_DEVICES=3` in `.env`, with `HEALTHCHECK_USB_0BDA_2838: "2"` and
