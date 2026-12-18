@@ -247,6 +247,7 @@ apt install tzdata
 
 apt clean
 rm -rf /var/lib/apt/lists/* /usr/share/doc/*
-find / -iname "*.a" -exec rm {} \;
+# Keep image cleanup out of mounted filesystems and build inputs.
+find / -xdev \( -path /files -o -path /build_cache \) -prune -o -iname "*.a" -exec rm {} \;
 
 pok "Base is done."

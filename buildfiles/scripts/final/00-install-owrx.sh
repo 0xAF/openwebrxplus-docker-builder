@@ -94,7 +94,8 @@ pwarn "Tiny image..."
 rm -f /etc/apt/apt.conf.d/51cache
 apt clean
 rm -rf /var/lib/apt/lists/*
-find / -iname "*.a" -exec rm {} \;
-find / -iname "*-old" -exec rm -rf {} \;
+# Limit image cleanup to the root filesystem.
+find / -xdev -iname "*.a" -exec rm {} \;
+find / -xdev -iname "*-old" -prune -exec rm -rf {} \;
 
 pok "Final image done."
